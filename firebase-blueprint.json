@@ -1,0 +1,162 @@
+{
+  "entities": {
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "User budget and notification preferences stored under the user root document.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this settings document."
+        },
+        "monthlyBudget": {
+          "type": "number",
+          "description": "Optional monthly spending budget goal in the default currency (0 means unset)."
+        },
+        "defaultCurrency": {
+          "type": "string",
+          "enum": ["TRY", "USD", "EUR", "GBP"],
+          "description": "Primary currency code for totals and new subscriptions."
+        },
+        "notificationsEnabled": {
+          "type": "boolean",
+          "description": "Whether renewal reminder notifications are globally enabled."
+        },
+        "defaultReminderDaysBefore": {
+          "type": "integer",
+          "description": "Default number of days before renewal to trigger reminders (0 to 30)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when settings were created. Clients must submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update. Clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "monthlyBudget",
+        "defaultCurrency",
+        "notificationsEnabled",
+        "defaultReminderDaysBefore",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "A recurring subscription tracked by the user with billing schedule and reminder settings.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this subscription."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the service (1 to 80 characters)."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "ENTERTAINMENT",
+            "MUSIC",
+            "PRODUCTIVITY",
+            "CLOUD",
+            "FITNESS",
+            "GAMING",
+            "NEWS",
+            "UTILITIES",
+            "OTHER"
+          ],
+          "description": "Spending category for analytics breakdown."
+        },
+        "price": {
+          "type": "number",
+          "description": "Recurring price charged each billing cycle."
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["TRY", "USD", "EUR", "GBP"],
+          "description": "Currency code for this subscription."
+        },
+        "billingCycle": {
+          "type": "string",
+          "enum": ["WEEKLY", "MONTHLY", "QUARTERLY", "YEARLY"],
+          "description": "Recurrence interval of the subscription."
+        },
+        "nextBillingEpochDay": {
+          "type": "integer",
+          "description": "Next scheduled renewal date represented as UTC epoch day."
+        },
+        "reminderDaysBefore": {
+          "type": "integer",
+          "description": "Number of days before nextBillingEpochDay to send a reminder (0 to 30)."
+        },
+        "reminderEnabled": {
+          "type": "boolean",
+          "description": "Whether renewal notifications are enabled for this subscription."
+        },
+        "paused": {
+          "type": "boolean",
+          "description": "Whether the subscription is currently paused and excluded from active spending."
+        },
+        "isTrial": {
+          "type": "boolean",
+          "description": "Optional flag indicating this subscription is currently in a free trial period ending on nextBillingEpochDay."
+        },
+        "colorIndex": {
+          "type": "integer",
+          "description": "Accent palette index (0 to 7) for the subscription badge."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional plan details or cancellation notes (up to 300 characters)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created. Clients must submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated. Clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "category",
+        "price",
+        "currency",
+        "billingCycle",
+        "nextBillingEpochDay",
+        "reminderDaysBefore",
+        "reminderEnabled",
+        "paused",
+        "colorIndex",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserSettings"
+      },
+      "description": "Per-user preferences, currency, and monthly budget goal."
+    },
+    "/users/{userId}/subscriptions/{subscriptionId}": {
+      "schema": {
+        "$ref": "#/entities/Subscription"
+      },
+      "description": "Per-user tracked recurring subscriptions and reminder configurations."
+    }
+  }
+}

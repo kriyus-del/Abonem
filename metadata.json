@@ -1,0 +1,6 @@
+{
+  "name": "Abonem",
+  "description": "Aboneliklerini yönet, yenileme hatırlatıcıları al ve aylık/yıllık harcamalarını kolayca takip et.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

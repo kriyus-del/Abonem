@@ -1,0 +1,239 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny all access by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Hardened Global Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidCurrency(code) {
+      return code is string && code.size() == 3 && code in ['TRY', 'USD', 'EUR', 'GBP'];
+    }
+
+    function isValidCategory(cat) {
+      return cat is string && cat.size() <= 32 && cat in [
+        'ENTERTAINMENT',
+        'MUSIC',
+        'PRODUCTIVITY',
+        'CLOUD',
+        'FITNESS',
+        'GAMING',
+        'NEWS',
+        'UTILITIES',
+        'OTHER'
+      ];
+    }
+
+    function isValidBillingCycle(cycle) {
+      return cycle is string && cycle.size() <= 16 && cycle in [
+        'WEEKLY',
+        'MONTHLY',
+        'QUARTERLY',
+        'YEARLY'
+      ];
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserSettings(data) {
+      return data.userId is string &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             (data.monthlyBudget is int || data.monthlyBudget is float) &&
+             data.monthlyBudget >= 0 &&
+             data.monthlyBudget <= 10000000 &&
+             isValidCurrency(data.defaultCurrency) &&
+             data.notificationsEnabled is bool &&
+             data.defaultReminderDaysBefore is int &&
+             data.defaultReminderDaysBefore >= 0 &&
+             data.defaultReminderDaysBefore <= 30;
+    }
+
+    function isValidSubscription(data) {
+      return data.userId is string &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             data.name is string &&
+             data.name.size() >= 1 &&
+             data.name.size() <= 80 &&
+             isValidCategory(data.category) &&
+             (data.price is int || data.price is float) &&
+             data.price > 0 &&
+             data.price <= 1000000 &&
+             isValidCurrency(data.currency) &&
+             isValidBillingCycle(data.billingCycle) &&
+             data.nextBillingEpochDay is int &&
+             data.nextBillingEpochDay >= 18000 &&
+             data.nextBillingEpochDay <= 60000 &&
+             data.reminderDaysBefore is int &&
+             data.reminderDaysBefore >= 0 &&
+             data.reminderDaysBefore <= 30 &&
+             data.reminderEnabled is bool &&
+             data.paused is bool &&
+             (!('isTrial' in data) || data.isTrial is bool) &&
+             data.colorIndex is int &&
+             data.colorIndex >= 0 &&
+             data.colorIndex <= 7 &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 300));
+    }
+
+    // --- Collection: /users/{userId} ---
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserSettings(incoming()) &&
+                       incoming().keys().hasAll([
+                         'userId',
+                         'monthlyBudget',
+                         'defaultCurrency',
+                         'notificationsEnabled',
+                         'defaultReminderDaysBefore',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId',
+                         'monthlyBudget',
+                         'defaultCurrency',
+                         'notificationsEnabled',
+                         'defaultReminderDaysBefore',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time;
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserSettings(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'monthlyBudget',
+                         'defaultCurrency',
+                         'notificationsEnabled',
+                         'defaultReminderDaysBefore',
+                         'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // --- Subcollection: /users/{userId}/subscriptions/{subscriptionId} ---
+      match /subscriptions/{subscriptionId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(subscriptionId);
+        allow list: if isOwner(userId) && isValidId(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(subscriptionId) &&
+                         isValidSubscription(incoming()) &&
+                         incoming().keys().hasAll([
+                           'userId',
+                           'name',
+                           'category',
+                           'price',
+                           'currency',
+                           'billingCycle',
+                           'nextBillingEpochDay',
+                           'reminderDaysBefore',
+                           'reminderEnabled',
+                           'paused',
+                           'colorIndex',
+                           'createdAt',
+                           'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId',
+                           'name',
+                           'category',
+                           'price',
+                           'currency',
+                           'billingCycle',
+                           'nextBillingEpochDay',
+                           'reminderDaysBefore',
+                           'reminderEnabled',
+                           'paused',
+                           'isTrial',
+                           'colorIndex',
+                           'notes',
+                           'createdAt',
+                           'updatedAt'
+                         ]) &&
+                         incoming().createdAt is timestamp &&
+                         incoming().createdAt <= request.time &&
+                         incoming().updatedAt is timestamp &&
+                         incoming().updatedAt <= request.time;
+
+        allow update: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(subscriptionId) &&
+                         isValidSubscription(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().updatedAt is timestamp &&
+                         incoming().updatedAt <= request.time &&
+                         (
+                           // Action: Full edit
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'name',
+                             'category',
+                             'price',
+                             'currency',
+                             'billingCycle',
+                             'nextBillingEpochDay',
+                             'reminderDaysBefore',
+                             'reminderEnabled',
+                             'paused',
+                             'isTrial',
+                             'colorIndex',
+                             'notes',
+                             'updatedAt'
+                           ]) ||
+                           // Action: Toggle pause/resume
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'paused',
+                             'updatedAt'
+                           ]) ||
+                           // Action: Advance billing date / mark renewed (and optionally end free trial)
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'nextBillingEpochDay',
+                             'isTrial',
+                             'updatedAt'
+                           ])
+                         );
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(subscriptionId);
+      }
+    }
+  }
+}

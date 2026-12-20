@@ -1,0 +1,121 @@
+<resources>
+    <string name="app_name">Abonem</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_headline">Aboneliklerin tek yerde, bütçen kontrol altında.</string>
+    <string name="auth_subtitle">Yenileme tarihlerini kaçırma, gizli harcamaları gör ve aylık bütçeni kolayca yönet.</string>
+    <string name="auth_feature_track">Tüm aboneliklerini tek ekranda takip et</string>
+    <string name="auth_feature_remind">Ödeme öncesi akıllı hatırlatıcılar al</string>
+    <string name="auth_feature_spend">Aylık ve yıllık harcama analizini gör</string>
+    <string name="auth_google_button">Google ile Giriş Yap</string>
+    <string name="auth_loading">Giriş yapılıyor…</string>
+    <string name="auth_hero_desc">Abonem karşılama görseli</string>
+
+    <!-- Navigation -->
+    <string name="nav_subscriptions">Abonelikler</string>
+    <string name="nav_analytics">Analiz</string>
+    <string name="nav_reminders">Hatırlatıcılar</string>
+
+    <!-- Overview Screen -->
+    <string name="overview_monthly_spend">Aylık Toplam Harcama</string>
+    <string name="overview_yearly_spend">Yıllık Tahmini Harcama</string>
+    <string name="overview_active_count">%1$d aktif abonelik</string>
+    <string name="overview_paused_count">%1$d duraklatıldı</string>
+    <string name="overview_upcoming_title">Yaklaşan Yenilemeler</string>
+    <string name="overview_all_title">Tüm Abonelikler</string>
+    <string name="overview_add_fab">Abonelik Ekle</string>
+    <string name="overview_search_hint">Abonelik ara…</string>
+    <string name="overview_empty_title">Henüz abonelik eklemedin</string>
+    <string name="overview_empty_subtitle">Netflix, Spotify veya faturalarını ekleyerek aylık harcamanı ve yenileme tarihlerini takip etmeye başla.</string>
+    <string name="overview_empty_cta">İlk Aboneliğini Ekle</string>
+    <string name="overview_empty_desc">Boş abonelik listesi illüstrasyonu</string>
+    <string name="overview_budget_used">Aylık bütçenin %%%1$d\'i kullanıldı</string>
+    <string name="overview_budget_exceeded">Aylık bütçe %1$s aşıldı!</string>
+    <string name="overview_mark_renewed">Yenilendi</string>
+    <string name="overview_filter_all">Tümü</string>
+    <string name="overview_sort_next_date">Yaklaşan</string>
+    <string name="overview_sort_price">En Yüksek</string>
+    <string name="overview_sort_name">A-Z</string>
+    <string name="overview_period_monthly">Aylık</string>
+    <string name="overview_period_yearly">Yıllık</string>
+    <string name="overview_other_currencies_note">Diğer para birimleri: %1$s</string>
+
+    <!-- Status & Countdown -->
+    <string name="due_today">Bugün yenileniyor</string>
+    <string name="due_tomorrow">Yarın yenileniyor</string>
+    <string name="due_in_days">%1$d gün kaldı</string>
+    <string name="due_overdue">%1$d gün gecikti</string>
+    <string name="status_paused">Duraklatıldı</string>
+    <string name="reminder_before_days">%1$d gün önce hatırlat</string>
+    <string name="reminder_same_day">Ödeme günü hatırlat</string>
+
+    <!-- Add / Edit Sheet -->
+    <string name="sheet_add_title">Yeni Abonelik</string>
+    <string name="sheet_edit_title">Aboneliği Düzenle</string>
+    <string name="sheet_quick_pick">Popüler Servisler</string>
+    <string name="field_name_label">Servis Adı</string>
+    <string name="field_name_placeholder">Örn. Netflix, Spotify, Spor Salonu</string>
+    <string name="field_price_label">Tutar</string>
+    <string name="field_currency_label">Para Birimi</string>
+    <string name="field_cycle_label">Ödeme Döngüsü</string>
+    <string name="field_category_label">Kategori</string>
+    <string name="field_next_date_label">Sonraki Ödeme Tarihi</string>
+    <string name="field_reminder_toggle">Yenileme Hatırlatıcısı</string>
+    <string name="field_reminder_days_label">Ne Zaman Hatırlatılsın?</string>
+    <string name="field_color_label">Kart Rengi</string>
+    <string name="field_notes_label">Notlar (İsteğe bağlı)</string>
+    <string name="field_notes_placeholder">Plan detayı, aile paylaşımı veya iptal notu</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_update">Güncelle</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_pause">Duraklat</string>
+    <string name="action_resume">Devam Et</string>
+    <string name="action_close">Kapat</string>
+    <string name="delete_confirm_title">Abonelik silinsin mi?</string>
+    <string name="delete_confirm_body">%1$s aboneliği ve hatırlatıcısı kalıcı olarak kaldırılacak.</string>
+
+    <!-- Analytics Screen -->
+    <string name="analytics_title">Harcama Analizi</string>
+    <string name="analytics_category_breakdown">Kategori Dağılımı</string>
+    <string name="analytics_top_expenses">En Yüksek Maliyetliler</string>
+    <string name="analytics_cycle_summary">Döngüye Göre Özet</string>
+    <string name="analytics_monthly_avg">Aylık Eşdeğer</string>
+    <string name="analytics_yearly_proj">Yıllık Toplam</string>
+    <string name="analytics_daily_cost">Günlük Ortalama</string>
+    <string name="analytics_empty_title">Analiz için veri bekleniyor</string>
+    <string name="analytics_empty_subtitle">Aktif abonelik eklediğinde kategori dağılımı ve harcama grafiklerin burada görünecek.</string>
+
+    <!-- Reminders & Settings Screen -->
+    <string name="reminders_title">Hatırlatıcılar &amp; Bütçe</string>
+    <string name="reminders_permission_title">Bildirim İzni Gerekli</string>
+    <string name="reminders_permission_body">Yenileme tarihlerinden önce uyarı alabilmek için bildirimlere izin ver.</string>
+    <string name="reminders_permission_cta">İzin Ver</string>
+    <string name="reminders_global_toggle">Yenileme Bildirimleri</string>
+    <string name="reminders_global_subtitle">Yaklaşan ödemelerden önce bildirim gönder</string>
+    <string name="reminders_default_lead">Varsayılan Hatırlatma Süresi</string>
+    <string name="reminders_test_button">Test Hatırlatıcısı Gönder</string>
+    <string name="reminders_test_sent">Test bildirimi gönderildi!</string>
+    <string name="reminders_scheduled_title">Planlanan Hatırlatıcılar</string>
+    <string name="reminders_scheduled_empty">Aktif hatırlatıcı bulunmuyor.</string>
+    <string name="settings_budget_title">Aylık Bütçe Hedefi</string>
+    <string name="settings_budget_hint">0 = Limitsiz</string>
+    <string name="settings_budget_save">Bütçeyi Kaydet</string>
+    <string name="settings_currency_title">Varsayılan Para Birimi</string>
+    <string name="settings_account_title">Bulut Hesabı</string>
+    <string name="settings_sign_out">Çıkış Yap</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">Abonelik Hatırlatıcıları</string>
+    <string name="notif_channel_desc">Yaklaşan abonelik yenileme tarihleri için hatırlatma bildirimleri</string>
+    <string name="notif_title">%1$s yenileniyor</string>
+    <string name="notif_body_today">Bugün %1$s tutarında ödeme planlanıyor.</string>
+    <string name="notif_body_days">%1$d gün içinde %2$s tutarında yenileme yapılacak.</string>
+
+    <!-- Errors & Validation -->
+    <string name="error_generic">Bir hata oluştu. Lütfen tekrar dene.</string>
+    <string name="error_name_required">Lütfen servis adını gir.</string>
+    <string name="error_price_invalid">Lütfen geçerli bir tutar gir.</string>
+    <string name="error_retry">Tekrar Dene</string>
+    <string name="widget_description">Aylık abonelik harcamanı ve yaklaşan yenilemeleri ana ekranda takip et.</string>
+</resources>
