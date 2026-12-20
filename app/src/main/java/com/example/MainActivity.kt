@@ -84,6 +84,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.auth.isFirebaseConfigured
 import com.example.auth.signOut
 import com.example.data.AbonemDatabase
 import com.example.data.AppPreferencesManager
@@ -147,13 +148,20 @@ class MainActivity : ComponentActivity() {
                 onDispose {}
             }
 
-            var currentUser by remember { mutableStateOf<FirebaseUser?>(Firebase.auth.currentUser) }
-            DisposableEffect(Unit) {
-                val listener = FirebaseAuth.AuthStateListener { firebaseAuth ->
-                    currentUser = firebaseAuth.currentUser
+            val firebaseReady = remember { isFirebaseConfigured(applicationContext) }
+            var currentUser by remember {
+                mutableStateOf<FirebaseUser?>(if (firebaseReady) Firebase.auth.currentUser else null)
+            }
+            DisposableEffect(firebaseReady) {
+                if (!firebaseReady) {
+                    onDispose {}
+                } else {
+                    val listener = FirebaseAuth.AuthStateListener { firebaseAuth ->
+                        currentUser = firebaseAuth.currentUser
+                    }
+                    Firebase.auth.addAuthStateListener(listener)
+                    onDispose { Firebase.auth.removeAuthStateListener(listener) }
                 }
-                Firebase.auth.addAuthStateListener(listener)
-                onDispose { Firebase.auth.removeAuthStateListener(listener) }
             }
 
             val context = LocalContext.current
@@ -207,7 +215,7 @@ class MainActivity : ComponentActivity() {
                                         prefsManager.enterCloudMode()
                                     },
                                     onContinueAsGuest = {
-                                        if (Firebase.auth.currentUser != null) {
+                                        if (firebaseReady && Firebase.auth.currentUser != null) {
                                             signOut(credentialManager, scope) {
                                                 prefsManager.enterGuestMode()
                                             }
